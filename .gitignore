@@ -1,0 +1,116 @@
+# USER.MCP software repository — .gitignore
+#
+# Contract (UM critical-chain, node 0; aligned with docs-ci-setup.md):
+# this is a public/shareable repo. Block macOS noise, local-only files,
+# secret-like names, build/log artifacts, and any private USER.MCP
+# subtrees that might be accidentally placed inside this directory.
+#
+# Anchored paths (leading "/") are limited to the repo root so that
+# legitimate fixtures under examples/ or tests/ can still reference
+# the same names by relative path.
+
+# ---- macOS noise ----
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---- editors / IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---- local-only files (CI-setup convention) ----
+# Anything ending in .local is host-local by convention and must not
+# enter the public repo. Includes leak-patterns.local (see
+# docs-ci-setup.md: meta-secret, never committed).
+*.local
+leak-patterns.local
+
+# ---- secrets / credentials ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.mobileprovision
+*.secret.*
+*.token.*
+*.credentials.*
+*.creds.*
+secrets/
+credentials/
+tokens/
+private/
+
+# ---- logs / runtime / caches ----
+logs/
+tmp/
+temp/
+.cache/
+*.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+
+# ---- Node ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# ---- private USER.MCP subtrees accidentally copied into software/ ----
+# These zones live OUTSIDE this repo (under $USER_MCP_ROOT/ or
+# $USER_MCP_ROOT/user/). Anchored to repo root so that
+# examples/ may still reference these names by relative path.
+/user/
+/current/
+/inbox/
+/raw-store/
+/raw/
+/canon/
+/artifacts/
+/attachments/
+/exports/
+/downloads/
+/config/
+
+# ---- large/binary by default ----
+# (Repo is docs+code-only at this stage. Legitimate small fixtures
+# can be allowlisted explicitly later if needed.)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+*.dmg
+*.iso
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.pdf
+
+# ---- review/transient ----
+.review/
